@@ -1,0 +1,9 @@
+DUKANS INDIA 1.0.1 (versionCode 2) - source commit fb378b3
+
+4af297319fe8408be910c54d4266d4e3df2b5f2182f91140cf9540fd3cf43dba  dukans-india-1.0.1.apk
+3b75e2a272e4a6f98698f05eba8d3db7669f4894847c62180c32781784584035  dukans-india-1.0.1.aab
+
+Signing certificate (alias dukans, CN=DUKANS INDIA, OU=Mobile, O=DUKANS INDIA, L=India, C=IN)
+SHA-256: 03:86:E9:EB:19:AE:78:52:F8:CF:AA:17:01:ED:A0:D7:C5:19:04:83:17:09:12:EB:8C:2B:EB:94:88:E2:DA:90
+SHA-1:   17:63:18:0B:F7:EE:58:D2:CD:D8:B3:19:54:9C:24:4F:EB:DA:AB:04
+APK: v1+v2+v3 signed (apksigner). AAB: jarsigner SHA256withRSA.
