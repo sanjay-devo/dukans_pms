@@ -1,0 +1,31 @@
+name: Android build
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['release/**', '**.md']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: '3.27.4', channel: stable, cache: true }
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos
+      - run: flutter test
+      # No key.properties in CI: release is debug-signed here and re-signed
+      # with the DUKANS release key outside CI before publishing.
+      - run: flutter build apk --release
+      - run: flutter build appbundle --release
+      - name: Publish CI outputs to ci-builds branch
+        run: |
+          mkdir -p /tmp/out && cp build/app/outputs/flutter-apk/app-release.apk build/app/outputs/bundle/release/app-release.aab /tmp/out/
+          cd /tmp/out && git init -q && git checkout -q -b ci-builds
+          echo "${GITHUB_SHA}" > SOURCE_COMMIT
+          git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "CI build ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" ci-builds
