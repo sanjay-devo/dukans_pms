@@ -1,0 +1,10 @@
+DUKANS INDIA 1.0.0 (versionCode 1) — package com.dukansindia.icc
+Built from commit c57cabf652d03a9a147746fb90f06a2c18bfaaa8
+
+Signing certificate (alias dukans, CN=DUKANS INDIA, O=DUKANS INDIA, C=IN)
+SHA-1:   17:63:18:0B:F7:EE:58:D2:CD:D8:B3:19:54:9C:24:4F:EB:DA:AB:04
+SHA-256: 03:86:E9:EB:19:AE:78:52:F8:CF:AA:17:01:ED:A0:D7:C5:19:04:83:17:09:12:EB:8C:2B:EB:94:88:E2:DA:90
+
+File SHA-256 checksums
+ecb80e210aa5e23eccb0400d7c491f8bad926b76b2a71cc08059712094444d13  dukans-india-1.0.0.apk
+b198b108a2a9e8f8722a3c346c5b1e92ee0037108f8f14ee9c7c7928e4185c3a  dukans-india-1.0.0.aab
