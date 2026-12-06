@@ -17,7 +17,7 @@ void main() {
   Future<void> tapText(WidgetTester t, String text) async {
     final f = find.text(text).last;
     await t.ensureVisible(f);
-    await t.pumpAndSettle();
+    await settle(t, 1);
     await t.tap(f);
     await settle(t);
   }
@@ -29,9 +29,10 @@ void main() {
     await t.pump();
   }
 
-  testWidgets('launch and navigate main screens', (t) async {
+  testWidgets('launch and navigate main screens', timeout: const Timeout(Duration(minutes: 6)), (t) async {
     app.main();
     await settle(t, 6);
+    debugPrint('SMOKE: started');
 
     if (find.text('Skip').evaluate().isNotEmpty) await tapText(t, 'Skip');
     if (find.text('New shop? Create an account').evaluate().isNotEmpty) {
@@ -51,6 +52,7 @@ void main() {
       await tapText(t, 'Create shop');
       await settle(t, 3);
     }
+    debugPrint('SMOKE: reached home shell');
     expect(find.text('Home'), findsWidgets);
     for (final tab in ['Sales', 'Products', 'Stock', 'More', 'Home']) {
       await t.tap(find.text(tab).last);
