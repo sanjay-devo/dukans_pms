@@ -21,6 +21,8 @@ jobs:
       # No key.properties in CI: release is debug-signed here and re-signed
       # with the DUKANS release key outside CI before publishing.
       - run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with: { name: release-apk, path: build/app/outputs/flutter-apk/app-release.apk }
       - run: flutter build appbundle --release
       - name: Publish CI outputs to ci-builds branch
         run: |
@@ -29,3 +31,33 @@ jobs:
           echo "${GITHUB_SHA}" > SOURCE_COMMIT
           git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "CI build ${GITHUB_SHA}"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" ci-builds
+
+  emulator-smoke:
+    runs-on: ubuntu-latest
+    needs: build
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: '3.27.4', channel: stable, cache: true }
+      - run: flutter pub get
+      - uses: actions/download-artifact@v4
+        with: { name: release-apk, path: /tmp/apk }
+      - name: Release APK launch + integration smoke test on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash tool/emulator_smoke.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: emulator-logs, path: /tmp/smoke }

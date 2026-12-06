@@ -49,6 +49,14 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Retry start-up after a failure (shown on the error screen).
+  Future<void> retry() async {
+    boot = Boot.loading;
+    bootError = null;
+    notifyListeners();
+    await init();
+  }
+
   void _repos() {
     final d = store.db;
     auth = AuthRepository(d);

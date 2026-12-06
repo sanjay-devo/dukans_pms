@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "467490892749",
+    "firebase_url": "https://dukans-india-default-rtdb.firebaseio.com",
+    "project_id": "dukans-india",
+    "storage_bucket": "dukans-india.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:467490892749:android:7159bab0e940443b9af284",
+        "android_client_info": {
+          "package_name": "com.dukansindia.icc"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "467490892749-apih7t0ro0nj4n9nhj9gji549ru8u4cg.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCHPUT6pMUXjwA77-p8ysL_3M_Ophl33lU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "467490892749-apih7t0ro0nj4n9nhj9gji549ru8u4cg.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

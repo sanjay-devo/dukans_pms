@@ -2,6 +2,7 @@ plugins {
     id "com.android.application"
     id "kotlin-android"
     id "dev.flutter.flutter-gradle-plugin"
+    id "com.google.gms.google-services"
 }
 
 // Release signing: android/key.properties (never committed). Without it the
@@ -46,8 +47,11 @@ android {
     buildTypes {
         release {
             signingConfig = keystorePropertiesFile.exists() ? signingConfigs.release : signingConfigs.debug
-            minifyEnabled = true
-            shrinkResources = true
+            // 1.0.0 crashed at launch on device (NPE inside FlutterEngine
+            // construction, obfuscated by R8). Flutter's Dart code is AOT and
+            // gains nothing from R8, so code/resource shrinking stays off.
+            minifyEnabled = false
+            shrinkResources = false
         }
     }
 }
